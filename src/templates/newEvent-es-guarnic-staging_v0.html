@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<!-- Change the lang and dir attributes to match the language of your email and the direction of that language. -->
+<html
+  lang="und"
+  dir="auto"
+  xmlns:v="urn:schemas-microsoft-com:vml"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=yes"
+    />
+    <meta
+      name="format-detection"
+      content="telephone=no, date=no, address=no, email=no, url=no"
+    />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <meta http-equiv="Content-Type" content="text/html charset=UTF-8" />
+
+    <!-- Change the title to the title of your email -->
+    <title>Reporte de eventos</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--[if mso]>
+      <noscript>
+        <xml>
+          <o:OfficeDocumentSettings>
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+          </o:OfficeDocumentSettings>
+        </xml>
+      </noscript>
+    <![endif]-->
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        word-spacing: normal;
+      }
+
+      #root [x-apple-data-detectors="true"],
+      a[x-apple-data-detectors="true"] {
+        color: inherit !important;
+        text-decoration: inherit !important;
+      }
+      a:hover {
+        text-decoration: none;
+      }
+      code {
+        background-color: #edeeef;
+        padding: 0.2em 0.3em;
+      }
+    </style>
+    <style>
+      table,
+      th,
+      td,
+      div,
+      h1,
+      span,
+      p {
+        font-family: "Roboto", sans-serif;
+      }
+      .tableStyling th {
+        font-size: 14px;
+        border-collapse: collapse;
+        border: 0.5px solid #bfbfbf66;
+        padding: 14px 20px 14px 20px;
+        color: #000;
+        text-align: center;
+      }
+      .tableStyling td {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        padding-left: 20px;
+        padding-right: 12px;
+        font-size: 14px;
+        line-height: 12px;
+        color: #000;
+        text-align: center;
+        font-weight: 400;
+        border: 0.5px solid #bfbfbf66;
+      }
+      .tableStyling {
+        background-color: #f6f6f6;
+        border-spacing: 0;
+        border-collapse: separate;
+      }
+
+      .tableStyling table tr th,
+      .tableStyling table tr td {
+        border-right: 1px solid #bbb;
+        border-bottom: 1px solid #bbb;
+        padding: 5px;
+      }
+      /* top-left border-radius */
+      .tableStyling tr:first-child th:first-child {
+        border-top-left-radius: 6px;
+      }
+
+      /* top-right border-radius */
+      .tableStyling tr:first-child th:last-child {
+        border-top-right-radius: 6px;
+      }
+
+      .mainInfoTable td {
+        padding: 10px;
+        height: 20px;
+        color: #fff;
+      }
+      .circle-container {
+        position: relative;
+        width: 49px;
+        height: 49px;
+        border-radius: 50%;
+        background-color: #fff; /* Color del fondo del círculo */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Noir, sans-serif;
+        font-size: 12px;
+      }
+
+      .circle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        clip: rect(
+          0,
+          50px,
+          50px,
+          0
+        ); /* Ajusta el tamaño del relleno para el 70% */
+        background-color: #3f8dd8; /* Color del relleno del círculo */
+      }
+
+      .percentage {
+        z-index: 1;
+        color: #0a0a0a;
+      }
+
+      .componentTable td {
+        padding-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body class="body" style="background-color: #fffffe">
+    <table
+      role="presentation"
+      style="
+        width: 100%;
+        height: 52px;
+        border-collapse: collapse;
+        border: 1px solid #cccccc;
+        border-spacing: 0;
+        text-align: left;
+      "
+    >
+      <!--HEADER-->
+      <tr>
+        <td align="left" style="padding: 12px; background: #0a2344">
+          <table
+            role="presentation"
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              border: 0;
+              border-spacing: 0;
+            "
+          >
+            <tr>
+              <td>
+                <p style="line-height: 1.5; margin: 0; padding: 0">
+                  <span style="font-size: 16px; color: #cccccc">Reporte </span>
+                  <br />
+                  <span style="font-size: 16px; color: #ffffff"
+                    >Nuevo Evento
+                  </span>
+                </p>
+                <p style="line-height: 1.5; margin: 0; padding: 0">
+                  {{#if organization}}
+                  <span style="font-size: 14px; color: #ffffff">
+                    Organización: {{organization}}
+                  </span>
+                  {{/ if}}
+                  <br />
+                  {{#if division}}
+                  <span style="font-size: 14px; color: #ffffff">
+                    División: {{division}}
+                  </span>
+                  {{/ if}}
+                </p>
+              </td>
+              <td align="right">
+                <img
+                  width="200"
+                  height="50"
+                  src="https://storage.googleapis.com/operonda-public/guarnic-white.png"
+                />
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- SCHEDULE INFO -->
+      {{#if scheduleInfo}}
+      <tr>
+        <td align="center" style="padding: 14px 24px 0px 24px">
+          <table
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              border: 0;
+              border-spacing: 0;
+              background: #0a2344;
+              border-radius: 6px;
+            "
+            class="mainInfoTable"
+          >
+            <tbody>
+              <tr>
+                <td>
+                  <table style="width: 100%">
+                    <tbody>
+                      <tr>
+                        <td style="padding: 0">
+                          <span style="font-size: 16px; color: #cccccc"
+                            >Cronograma</span
+                          >
+                          <br />
+                          {{#if scheduleInfo.name}}
+                          <div>
+                            <div
+                              style="
+                                font-size: 14px;
+                                font-style: normal;
+                                font-weight: 500;
+                                padding-right: 12px;
+                                height: 25px;
+                                color: #ffffff;
+                              "
+                            >
+                              {{scheduleInfo.name}}
+                            </div>
+                          </div>
+                          {{/ if}}
+                        </td>
+                        {{#if scheduleInfo.progress}}
+                        <td
+                          align="end"
+                          style="text-align: right; font-size: 16px"
+                        >
+                          <span style="color: #ccc">Progreso:</span>
+                          {{scheduleInfo.progress}} %
+                        </td>
+                        {{/ if}}
+                      </tr>
+                    </tbody>
+                  </table>
+                  <hr
+                    style="
+                      border: 0;
+                      height: 0px;
+                      border-top: 1px solid rgba(0, 0, 0, 0.1);
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                      padding: 0px;
+                      margin: 4px 0 4px 0;
+                    "
+                  />
+                  <div>
+                    {{#if scheduleInfo.startDate}}
+                    <span
+                      style="font-size: 16px; font-style: normal; color: #ccc"
+                    >
+                      Inicio:
+                    </span>
+
+                    <span
+                      style="
+                        padding-right: 12px;
+                        font-size: 16px;
+                        color: #ffffff;
+                      "
+                    >
+                      {{scheduleInfo.startDate}}
+                    </span>
+                    {{/ if}} {{#if scheduleInfo.endDate}}
+                    <span
+                      style="font-size: 16px; font-style: normal; color: #ccc"
+                    >
+                      Fin:
+                    </span>
+                    <span
+                      style="
+                        padding-right: 12px;
+                        font-size: 16px;
+                        color: #ffffff;
+                      "
+                    >
+                      {{scheduleInfo.endDate}}
+                    </span>
+                    {{/ if}}
+                    <!-- {{#if scheduleInfo.time}}
+                    <span
+                      style="
+                        font-size: 16px;
+                        font-style: normal;
+                        color: #ccc;
+                      "
+                    >
+                      Horario:
+                    </span>
+                    <span style="font-size: 16px; color: #ffffff">
+                      {{scheduleInfo.time}}
+                    </span>
+                    {{/ if}} -->
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      {{/ if}}
+
+      <!-- EVENT TYPE INFO -->
+      {{#if eventTypeInfo}}
+      <tr>
+        <td align="center" style="padding: 14px 24px 14px 24px">
+          <table
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              border: 0;
+              border-spacing: 0;
+              background: #0a2344;
+              border-radius: 6px;
+            "
+            class="mainInfoTable"
+          >
+            <tbody>
+              <tr>
+                <td colspan="2">
+                  <div style="line-height: 1; margin: 0; padding: 0">
+                    <span style="font-size: 16px; color: #cccccc"
+                      >Tipo de evento</span
+                    >
+                    <br />
+                    <div style="display: flex; padding-top: 4px">
+                      {{#if eventTypeInfo.eventColor}}
+                      <!--[if mso]>
+                              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="http://" style="height:100px;v-text-anchor:middle;width:100px;" arcsize="600%" stroke="f" fillcolor="#ff8080">
+                              <w:anchorlock/>
+                              <center>
+                              <![endif]-->
+                      <div
+                        style="
+                                  border-radius: 600px;
+                                  color: #ffffff;
+                                  display: inline-block;
+                                  font-family: sans-serif;
+                                  font-size: 0px;
+                                  font-weight: bold;
+                                  line-height: 20px;
+                                  text-align: center;
+                                  text-decoration: none;
+                                  width: 25px;
+                                  height: 25px;
+                                  -webkit-text-size-adjust: none;
+                                  background-color:{{ eventTypeInfo.eventColor }}"
+                      >
+                        -
+                      </div>
+                      <!--[if mso]>
+                              </center>
+                              </v:roundrect>
+                              <![endif]-->
+                      {{/ if}} {{#if eventTypeInfo.name}}
+                      <div style="padding: 0 0 0 8px; margin-top: 6px">
+                        <div
+                          style="
+                            font-size: 14px;
+                            font-style: normal;
+                            font-weight: 500;
+                            padding-right: 12px;
+                            height: 25px;
+                            color: #ffffff;
+                          "
+                        >
+                          {{eventTypeInfo.name}}
+                        </div>
+                      </div>
+                      {{/ if}}
+                    </div>
+                    {{#if eventTypeInfo.description}}
+                    <span
+                      style="font-size: 14px; font-weight: 400; color: #ffffff"
+                    >
+                      {{eventTypeInfo.description}}
+                    </span>
+                    {{/ if}}
+                  </div>
+                  <hr
+                    style="
+                      border: 0;
+                      height: 0px;
+                      border-top: 1px solid rgba(0, 0, 0, 0.1);
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                      padding: 0px;
+                      margin: 4px 0 4px 0;
+                    "
+                  />
+                  <div>
+                    {{#if eventTypeInfo.createdAt}}
+                    <span
+                      style="font-size: 16px; font-style: normal; color: #ccc"
+                    >
+                      Creado:
+                    </span>
+                    <span
+                      style="
+                        padding-right: 12px;
+                        font-size: 16px;
+                        color: #ffffff;
+                      "
+                    >
+                      {{eventTypeInfo.createdAt}}
+                    </span>
+                    {{/ if}} {{#if eventTypeInfo.time}}
+                    <span
+                      style="font-size: 16px; font-style: normal; color: #ccc"
+                    >
+                      Horario:
+                    </span>
+
+                    <span
+                      style="
+                        font-size: 16px;
+                        color: #ffffff;
+                        padding-right: 12px;
+                      "
+                    >
+                      {{eventTypeInfo.time}}
+                    </span>
+                    {{/ if}}
+                    <!-- <br /> -->
+                    {{#if eventTypeInfo.createdBy}}
+                    <span
+                      style="font-size: 16px; font-style: normal; color: #ccc"
+                    >
+                      Creado por:
+                    </span>
+
+                    <span
+                      style="
+                        padding-right: 12px;
+                        font-size: 16px;
+                        color: #ffffff;
+                      "
+                    >
+                      {{eventTypeInfo.createdBy}}
+                    </span>
+                    {{/ if}} {{#if eventTypeInfo.executions}}
+                    <span
+                      style="font-size: 16px; font-style: normal; color: #ccc"
+                    >
+                      Ejecuciones:
+                    </span>
+
+                    <span style="font-size: 16px; color: #ffffff">
+                      {{eventTypeInfo.executions}}
+                    </span>
+                    {{/ if}}
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      {{/ if}} {{#if locationImage}}
+      <tr>
+        <td align="center" style="padding: 14px 24px 14px 24px">
+          <table style="width: 100%">
+            <tr>
+              <td>
+                <img width="670" height="140" src="{{locationImage}}" />
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      {{/if}}
+      <!-- COMPONENTS -->
+      <tr>
+        <td align="center" style="padding: 14px 24px 14px 24px">
+          {{#if components}}
+          <table class="componentTable" style="width: 100%">
+            {{#each components}}
+            <!-- NUMBER -->
+            {{#if this.number}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.number.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.number.name}}</span
+                          >
+                          (Número)
+                        </div>
+                        {{/ if}} {{#if this.number.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.number.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 300">
+                      {{#if this.number.value}}
+                      <div
+                        style="
+                          width: 100;
+                          display: flex;
+                          font-weight: 600;
+                          font-size: 16;
+                        "
+                      >
+                        {{this.number.value}}
+                      </div>
+                      {{/ if}}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/if}}
+
+            <!-- IMAGE -->
+            {{#if this.image}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.image.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.image.name}}</span
+                          >
+                          (Imágen)
+                        </div>
+                        {{/ if}} {{#if this.image.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.image.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display: flex">
+                        {{#each this.image.srcs}}
+                        <div style="padding-right: 4px">
+                          <img width="160" src="{{this}}" />
+                        </div>
+                        {{/ each}}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/if}}
+
+            <!-- TOGGLE -->
+            {{#if this.toggle}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.toggle.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.toggle.name}}</span
+                          >
+                          (Interruptor)
+                        </div>
+                        {{/ if}} {{#if this.toggle.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.toggle.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 300" align="right">
+                      {{#if this.toggle.checked}}
+                      <div style="display: flex">
+                        <img
+                          width="50"
+                          height="25"
+                          src="https://storage.googleapis.com/operonda-public/switch_on.png"
+                        />
+                      </div>
+                      {{else}}
+                      <div style="display: flex">
+                        <img
+                          width="50"
+                          height="25"
+                          src="https://storage.googleapis.com/operonda-public/switch_off.png"
+                        />
+                      </div>
+                      {{/if}}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/ if}}
+
+            <!--VIDEOS-->
+            {{#if this.video}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.video.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.video.name}}</span
+                          >
+                          (Video)
+                        </div>
+                        {{/ if}} {{#if this.video.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.video.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display: flex">
+                        {{#each this.video.srcs}}
+                        <div style="padding-left: 4px">
+                          <a target="_blank" href="{{this}}">
+                            <img
+                              width="48"
+                              height="64"
+                              src="https://storage.googleapis.com/operonda-public/Video.png"
+                            />
+                          </a>
+                        </div>
+                        {{/ each}}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/ if}}
+
+            <!-- TEXT -->
+            {{#if this.text}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.text.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.text.name}}</span
+                          >
+                          (Texto)
+                        </div>
+                        {{/ if}} {{#if this.text.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.text.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      {{#if this.text.value}}
+                      <div style="text-align: justify; line-height: 16px">
+                        <span>{{this.text.value}}</span>
+                      </div>
+                      {{/ if}}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/ if}}
+
+            <!-- FILE -->
+            {{#if this.file}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.file.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.file.name}}</span
+                          >
+                          (Archivo)
+                        </div>
+                        {{/ if}} {{#if this.file.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.file.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="display: flex">
+                        {{#each this.file.srcs}}
+                        <div style="padding-left: 4px">
+                          <a href="{{this}}">
+                            <img
+                              width="48"
+                              height="64"
+                              src="https://storage.googleapis.com/operonda-public/Archivo.png"
+                            />
+                          </a>
+                        </div>
+                        {{/ each}}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/ if}}
+
+            <!-- TAG -->
+            {{#if this.tag}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.tag.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.tag.name}}</span
+                          >
+                          (Etiqueta)
+                        </div>
+                        {{/ if}} {{#if this.tag.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.tag.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display: flex">
+                        {{#each this.tag.tags}}
+                        <div
+                          style="
+                            background: #c0c0c0;
+                            margin-left: 4px;
+                            margin-right: 4px;
+                            padding: 5px;
+                            border-radius: 10px;
+                          "
+                        >
+                          {{this}}
+                        </div>
+                        {{/ each}}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/ if}}
+
+            <!-- SELECT -->
+            {{#if this.select}}
+            <tr>
+              <td>
+                <table
+                  style="width: 100%"
+                  role="presentation"
+                  class="tableStyling"
+                >
+                  <tr>
+                    <th
+                      style="
+                        font-size: 16px;
+                        background: #f6f6f6;
+                        color: #000000;
+                        text-align: left;
+                        font-weight: 500;
+                      "
+                      colspan="4"
+                    >
+                      <div>
+                        {{#if this.select.name}}
+                        <div>
+                          <span style="font-weight: 600; color: #000"
+                            >{{this.select.name}}</span
+                          >
+                          (Selector)
+                        </div>
+                        {{/ if}} {{#if this.select.description }}
+                        <div>
+                          <span style="font-weight: 300; color: #000">
+                            {{this.select.description}}
+                          </span>
+                        </div>
+                        {{/ if}}
+                      </div>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      {{#if this.select.value}}
+                      <div style="text-align: justify; line-height: 16px">
+                        <span>{{this.select.value}}</span>
+                      </div>
+                      {{/ if}}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {{/ if}} {{/ each}}
+          </table>
+          {{/ if}}
+        </td>
+      </tr>
+      <!--FOOTER-->
+      <tr>
+        <td style="padding: 14px; background: #0a2344">
+          <table
+            role="presentation"
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              border: 0;
+              border-spacing: 0;
+              font-size: 14px;
+            "
+          >
+            <tr>
+              <td colspan="2" style="padding: 0; width: 50%" align="center">
+                {{#if cancelReceiveSrc}}
+                <a
+                  href="{{cancelReceiveSrc}}"
+                  style="
+                    margin: 0;
+                    font-size: 14px;
+                    line-height: 16px;
+                    color: #ffffff;
+                  "
+                >
+                  Quiero dejar de recibir este informe
+                </a>
+                {{/ if}}
+              </td>
+            </tr>
+            <tr>
+              <td align="center">
+                <table>
+                  <tr>
+                    <td>
+                      <img
+                        width="100"
+                        height="25"
+                        src="https://storage.googleapis.com/operonda-public/guarnic-white.png"
+                      />
+                    </td>
+                    <td>
+                      <div
+                        style="
+                          color: #fff;
+                          padding-left: 6px;
+                          padding-right: 6px;
+                          font-size: 14px;
+                          padding-bottom: 4px;
+                        "
+                      >
+                        - 2024
+                      </div>
+                    </td>
+                    <td>
+                      <div style="padding-bottom: 7px">
+                        <a
+                          style="color: #fff; font-size: 14px"
+                          href="www.guarnic.com"
+                          target="_blank"
+                          >www.guarnic.com</a
+                        >
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

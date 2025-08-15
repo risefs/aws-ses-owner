@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html 
+  lang="es"
+  lang="und"
+  dir="auto"
+  xmlns:v="urn:schemas-microsoft-com:vml"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+>
+<head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="UTF-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=yes"
+    />
+    <meta
+      name="format-detection"
+      content="telephone=no, date=no, address=no, email=no, url=no"
+    />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <meta http-equiv="Content-Type" content="text/html charset=UTF-8" />
+
+    <title>Documento: Confirmación de firma</title>
+    <style>
+        .document-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #f8f9fa;
+            font-family: "Roboto", sans-serif;
+            line-height: 1;
+            color: #333;
+        }
+
+        .document-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo-table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            border: none;
+        }
+
+        .logo-table td {
+            border: none;
+            padding-right: 4px;
+            vertical-align: super;
+        }
+
+        .logo-icon-cell {
+            padding-right: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(45deg, #4285f4, #34a853);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .document-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .title-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4285f4;
+        }
+
+        .timestamp {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .info-table td {
+            padding: 8px 0;
+            border: none;
+            vertical-align: top;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #3F7093;
+            width: 270px;
+            padding-right: 20px;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #6c757d;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3F7093;
+            margin: 30px 0 10px 0;
+        }
+
+        .section-content {
+            color: #6c757d;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .link {
+            color: #2B97FF;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        .hash-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 14px;
+        }
+
+        .divider{
+            border-top: 1px solid #e9ecef;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .hash-label {
+            font-weight: 600;
+            color: #3F7093;
+            margin-bottom: 10px;
+        }
+
+        .hash-value {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #6c757d;
+            word-break: break-all;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .legal-text {
+            font-size: 12px;
+            color: #6c757d;
+            font-style: italic;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .card {
+            border-radius: 12px;
+            border: 1px solid #F5F5F5;
+            padding: 16px 12px 12px 12px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+  <body>
+      <div class="document-container">
+          <div class="document-content">
+            <div class="header">
+                  <table class="logo-table">
+                      <tr>
+                          <td>
+                            <img src="https://storage.googleapis.com/operonda-public/operonda_black.png" alt="Operonda" width="120" />
+                          </td>
+                      </tr>
+                  </table>
+            </div>
+
+            
+           <div class="card">
+             <table class="info-table">
+                <tr>
+                  <!-- TITLE -->
+                  <td class="info-label">
+                  {{#if title}}
+                    {{title}}
+                  {{/ if}}
+                  </td>
+                  <!-- DATE -->
+                  <td class="info-value">
+                  {{#if createdAt}}
+                    {{createdAt}}
+                  {{/ if}}
+                  </td>
+                </tr>
+            </table>  
+            <div class="divider"></div>
+            <table class="info-table">
+              {{#each mainInfo}}
+              <tr>
+                <td class="info-label">
+                {{#if  label}}
+                  {{label}}
+                {{/ if}}
+                </td>
+                <td class="info-value">
+                {{#if  value}}
+                  {{value}}
+                {{/ if}}
+                </td>
+              </tr>
+              {{/each}}
+                  <!-- <tr>
+                      <td class="info-label">Desde</td>
+                      <td class="info-value">noreplay@operonda.com</td>
+                  </tr>
+                  <tr>
+                      <td class="info-label">Para</td>
+                      <td class="info-value">juan.perez@trabajador.com, rrhh@empresa.com</td>
+                  </tr>
+                  <tr>
+                      <td class="info-label">Empleado</td>
+                      <td class="info-value">Juan Pérez</td>
+                  </tr>
+                  <tr>
+                      <td class="info-label">RUT</td>
+                      <td class="info-value">12.345.678-9</td>
+                  </tr>
+                  <tr>
+                      <td class="info-label">Tipo de documento</td>
+                      <td class="info-value">Anexo de contrato</td>
+                  </tr>
+                  <tr>
+                      <td class="info-label">Motivo</td>
+                      <td class="info-value">Implementación de modalidad de teletrabajo</td>
+                  </tr> -->
+            </table>
+           </div>
+
+            <div class="card">
+              <div class="section-title">Asunto</div>
+                <div class="section-content">
+                    El documento "Anexo de contrato – Teletrabajo" fue firmado electrónicamente por ambas partes el día 16/05/2025 a las 17:18:44 hrs.
+                </div>
+
+                <div class="section-content">
+                    Podés descargar una copia del documento firmado desde el siguiente enlace:
+                </div>
+
+                <div class="section-content">
+                    <a href="#" class="link">ejemplo de enlace</a>
+                </div>
+
+                <div class="section-content">
+                    Este documento tiene plena validez legal conforme a la normativa vigente.
+                </div>
+
+                <div class="legal-text">
+                    Esta confirmación se emite según lo dispuesto en el artículo 47.2 letra a inciso iii de la Resolución Exenta N°38/2024 de la Dirección del Trabajo. La firma electrónica simple registrada se considera válida para efectos legales y contractuales.
+                </div>
+            </div>
+
+            <div class="hash-section">
+                  <div class="hash-label">Hash</div>
+                  <div class="hash-value">1e9c4f87a6ab15bfa924bd77563b5cf4f70f21cc8e9f1875e19a9c2cbb50e5a2</div>
+            </div>
+      </div>
+  </body>
+</html>
+
+
