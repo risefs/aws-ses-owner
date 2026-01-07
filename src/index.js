@@ -1,15 +1,28 @@
 const { sendEmail } = require("./emailSender");
-//TEMPLATES
+const { debugSESConfig } = require("./debugSES");
+
 const {
   newEventParams,
   scheduleEndParams,
   userInvitationParams,
   workAddressPasswordParams,
   timeTrackerParams,
+  shiftTemplateParams,
 } = require("./templates/index");
 
-// SEND EMAILS
-sendEmail(timeTrackerParams);
+async function main() {
+  const senderEmail = shiftTemplateParams.FromEmailAddress;
+  const recipientEmail = shiftTemplateParams.Destination.ToAddresses[0];
+  const templateName = shiftTemplateParams.Content.Template.TemplateName;
+  
+  await debugSESConfig(senderEmail, recipientEmail, templateName);
+  
+  const { listTemplates } = require("./debugSES");
+  await listTemplates();
+  
+  await sendEmail(shiftTemplateParams);
+}
 
-//Get template
-// getTemplateIdByTemplateName("newEventReport-es-dev");
+main().catch(console.error);
+
+main().catch(console.error);

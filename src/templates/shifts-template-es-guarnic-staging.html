@@ -1,0 +1,190 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="telephone=no" name="format-detection">
+    <title>{{title}}</title>
+    <!--[if (mso 16)]>
+    <style type="text/css">
+        a {text-decoration: none;}
+    </style>
+    <![endif]-->
+    <!--[if gte mso 9]><style>sup { font-size: 100% !important; }</style><![endif]-->
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:AllowPNG></o:AllowPNG>
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]-->
+</head>
+
+<body>
+    <div>
+        <table width="100%" cellspacing="0" cellpadding="0">
+            <tbody>
+                <tr>
+                    <td valign="top">
+                        <!-- Header -->
+                        <table cellpadding="30" cellspacing="0" align="center">
+                            <tbody>
+                                <tr>
+                                    <td align="center">
+                                        <table bgcolor="#FFFFFF" align="center" cellpadding="0" cellspacing="0"
+                                            width="600">
+                                            <tbody>
+                                                <tr>
+                                                    <td align="left">
+                                                        <table cellpadding="0" cellspacing="0" width="100%">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td width="560" align="center" valign="top">
+                                                                        <table cellpadding="0" cellspacing="0"
+                                                                            width="100%">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td align="center"
+                                                                                        style="font-size: 0px;">
+                                                                                        <a target="_blank"
+                                                                                            href="https://{{baseUrl}}/">
+                                                                                            <img src="https://storage.googleapis.com/operonda-public/{{brandUUID}}.png"
+                                                                                                alt="{{brandName}}"
+                                                                                                style="display: block;"
+                                                                                                width="280"
+                                                                                                title="{{brandName}}">
+                                                                                        </a>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td align="center">
+                                                                                        <h2 style="color: #333333;">
+                                                                                            {{headerText}}</h2>
+                                                                                        <p
+                                                                                            style="color: #808080; margin-bottom: 10px;">
+                                                                                            {{dateSentEmail}}</p>
+                                                                                        <!-- Reduced spacing -->
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Field/Value Table -->
+                        <table align="center" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td align="center">
+                                        <table style="border-collapse: collapse; width: 100%; margin-top: 10px;"
+                                            border="1"> <!-- Reduced spacing -->
+                                            <tbody>
+                                                {{#fields}}
+                                                <tr>
+                                                    <th style="padding: 8px; background-color: #F2F2F2;">{{fieldName}}
+                                                    </th>
+                                                    <td style="padding: 8px;">{{fieldValue}}</td>
+                                                </tr>
+                                                {{/fields}}
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Description -->
+                        <table align="center" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td align="center">
+                                        <table align="center" width="600" cellspacing="0" cellpadding="0"
+                                            style="background-color: transparent; margin-top: 20px;">
+                                            <!-- Increased spacing -->
+                                            <tbody>
+                                                <tr>
+                                                    <td align="left">
+                                                        <p style="color: #535353;">
+                                                            {{description}}
+                                                        </p>
+                                                        <p style="color: #535353;">
+                                                            {{additionalInfo}}
+                                                        </p>
+                                                        {{#hash}}
+                                                        <p style="color: #535353;">
+                                                            Comprobante Hash: {{hash}}
+                                                        </p>
+                                                        {{/hash}}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Footer -->
+                        <table cellpadding="0" cellspacing="0" align="center">
+                            <tbody>
+                                <tr>
+                                    <td align="center">
+                                        <table width="600" cellspacing="0" cellpadding="0" align="center">
+                                            <tbody>
+                                                <tr>
+                                                    <td align="left">
+                                                        <table width="100%" cellspacing="0" cellpadding="0">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td width="600" valign="top" align="center">
+                                                                        <table width="100%" cellspacing="0"
+                                                                            cellpadding="0">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td align="center"
+                                                                                        style="color: #999999; font-size: 12px; margin: 24px 0 0 0;">
+                                                                                        <p>
+                                                                                            {{companyName}} &mdash; <a
+                                                                                                href="{{companyWebsite}}"
+                                                                                                style="color: #038FDE; text-decoration: none;"
+                                                                                                target="_blank">{{companyWebsite}}</a>
+                                                                                        </p>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
