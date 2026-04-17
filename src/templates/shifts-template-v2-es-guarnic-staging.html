@@ -50,7 +50,7 @@
                         align="center"
                         cellpadding="0"
                         cellspacing="0"
-                        width="600"
+                        width="900"
                       >
                         <tbody>
                           <tr>
@@ -104,6 +104,47 @@
                                               <!-- Reduced spacing -->
                                             </td>
                                           </tr>
+                                          {{#if supportButton}}
+                                          <tr>
+                                            <td align="center">
+                                              {{#supportButton}}
+                                              <p
+                                                style="
+                                                  color: #555555;
+                                                  font-size: 16px;
+                                                  line-height: 1.5;
+                                                  margin: 0 0 16px 0;
+                                                "
+                                              >
+                                                {{description}}
+                                              </p>
+                                              <a
+                                                href="{{supportButton.url}}"
+                                                target="_blank"
+                                                style="
+                                                  display: inline-block;
+                                                  background-color: #f44336;
+                                                  color: #fff;
+                                                  padding: 8px 48px;
+                                                  border-radius: 3px;
+                                                  font-size: 18px;
+                                                  font-weight: 400;
+                                                  text-align: center;
+                                                  text-decoration: none;
+                                                  border: none;
+                                                  cursor: pointer;
+                                                  margin-top: 0;
+                                                  margin-bottom: 8px;
+                                                  transition: background 0.2s;
+                                                "
+                                              >
+                                                {{label}}
+                                              </a>
+
+                                              {{/supportButton}}
+                                            </td>
+                                          </tr>
+                                          {{/if}}
                                         </tbody>
                                       </table>
                                     </td>
@@ -121,7 +162,12 @@
 
               <!-- Dynamic Groups -->
               {{#groups}}
-              <table align="center" cellspacing="0" cellpadding="0" width="600">
+              <table
+                align="center"
+                cellspacing="0"
+                cellpadding="0"
+                width="1000"
+              >
                 <tbody>
                   <tr>
                     <td align="center">
@@ -144,7 +190,11 @@
                                 border-bottom: 2px solid #e9ecef;
                               "
                             >
-                              <strong style="color: #333333; font-size: 16px">
+                              <strong
+                                style="color: #333333; font-size: 16px"
+                                translate="no"
+                                class="notranslate"
+                              >
                                 {{groupName}}
                               </strong>
                             </td>
@@ -160,6 +210,8 @@
                                 border-bottom: 1px solid #e9ecef;
                                 width: 40%;
                               "
+                              translate="no"
+                              class="notranslate"
                             >
                               {{fieldName}}
                             </td>
@@ -172,6 +224,8 @@
                                 border-bottom: 1px solid #e9ecef;
                                 text-align: right;
                               "
+                              translate="no"
+                              class="notranslate"
                             >
                               {{fieldValue}}
                             </td>
@@ -187,9 +241,77 @@
               </table>
               {{/groups}}
 
+              <!-- Daily Report Table -->
+              {{#dailyReport}}
+              <table align="center" cellspacing="0" cellpadding="0" width="900">
+                <tbody>
+                  <tr>
+                    <td align="center">
+                      <table
+                        style="
+                          width: 100%;
+                          margin-top: 20px;
+                          border-collapse: collapse;
+                        "
+                        cellspacing="0"
+                        cellpadding="0"
+                      >
+                        <tbody>
+                          <tr>
+                            {{#columns}}
+                            <td
+                              style="
+                                padding: 10px 12px;
+                                background-color: #f8f9fa;
+                                color: #6c757d;
+                                font-size: 12px;
+                                font-weight: bold;
+                                border-bottom: 2px solid #f8f9fa;
+                                text-align: left;
+                                min-width: 100px;
+                              "
+                              translate="no"
+                              class="notranslate"
+                            >
+                              {{title}}
+                            </td>
+                            {{/columns}}
+                          </tr>
+                          {{#rows}}
+                          <tr>
+                            {{#cells}}
+                            <td
+                              style="
+                                padding: 10px 12px;
+                                color: #333333;
+                                font-size: 12px;
+                                border-bottom: 1px solid #e9ecef;
+                                text-align: left;
+                              "
+                              translate="no"
+                              class="notranslate"
+                            >
+                              {{value}}
+                            </td>
+                            {{/cells}}
+                          </tr>
+                          {{/rows}}
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              {{/dailyReport}}
+
               <!-- Description -->
               {{#if description}}
-              <table align="center" cellspacing="0" cellpadding="0" width="600">
+              <table
+                align="center"
+                cellspacing="0"
+                cellpadding="0"
+                width="1000"
+              >
                 <tbody>
                   <tr>
                     <td align="center">
@@ -232,8 +354,7 @@
                               {{description}}
                             </td>
                           </tr>
-                          {{/if}}
-                          {{#if additionalInfo}}
+                          {{/if}} {{#if additionalInfo}}
                           <tr>
                             <td
                               colspan="2"
@@ -244,8 +365,40 @@
                                 border-bottom: 1px solid #e9ecef;
                                 line-height: 1.6;
                               "
+                              translate="no"
+                              class="notranslate"
                             >
                               {{additionalInfo}}
+                            </td>
+                          </tr>
+                          {{/if}} {{#if hash}}
+                          <tr>
+                            <td
+                              style="
+                                padding: 12px 16px;
+                                color: #6c757d;
+                                font-size: 14px;
+                                border-bottom: 1px solid #e9ecef;
+                                width: 40%;
+                              "
+                              translate="no"
+                              class="notranslate"
+                            >
+                              Comprobante Hash
+                            </td>
+                            <td
+                              style="
+                                padding: 12px 16px;
+                                color: #333333;
+                                font-size: 14px;
+                                border-bottom: 1px solid #e9ecef;
+                                text-align: right;
+                                word-break: break-all;
+                              "
+                              translate="no"
+                              class="notranslate"
+                            >
+                              {{hash}}
                             </td>
                           </tr>
                           {{/if}}
@@ -263,7 +416,7 @@
                   <tr>
                     <td align="center">
                       <table
-                        width="600"
+                        width="900"
                         cellspacing="0"
                         cellpadding="0"
                         align="center"
@@ -278,7 +431,7 @@
                               >
                                 <tbody>
                                   <tr>
-                                    <td width="600" valign="top" align="center">
+                                    <td width="900" valign="top" align="center">
                                       <table
                                         width="100%"
                                         cellspacing="0"
@@ -293,6 +446,8 @@
                                                 font-size: 12px;
                                                 margin: 24px 0 0 0;
                                               "
+                                              translate="no"
+                                              class="notranslate"
                                             >
                                               <p>
                                                 {{companyName}} &mdash;

@@ -8,7 +8,7 @@ async function sendEmail(params) {
     console.log("Template Name:", params.Content?.Template?.TemplateName);
     console.log("To:", params.Destination?.ToAddresses?.join(", "));
     console.log("From:", params.FromEmailAddress);
-    
+
     const data = await sesClient.send(new SendEmailCommand(params));
     console.log("✅ Email sent successfully!");
     console.log("MessageId:", data.MessageId);
@@ -17,7 +17,7 @@ async function sendEmail(params) {
     console.error("\n❌ Error sending email:");
     console.error("Error Name:", err.name);
     console.error("Error Message:", err.message);
-    
+
     if (err.name === "MessageRejected") {
       console.error("\n⚠️  Email was rejected by SES");
       console.error("Details:", err.message);
@@ -28,7 +28,7 @@ async function sendEmail(params) {
       console.error("\n⚠️  Bad request - check template data format");
       console.error("Template Data:", params.Content?.Template?.TemplateData);
     }
-    
+
     throw err;
   }
 }
